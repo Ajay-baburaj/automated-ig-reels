@@ -1,0 +1,22 @@
+Chart dekh ke confuse ho jaate ho? 🤯 Start here. 🕯️
+
+Every Nifty, Bank Nifty or stock chart is made of candles. Learn to read ONE candle and the whole chart starts making sense.
+
+Inside every candle 👇
+📍 Open: where price started
+📍 High: the highest price reached
+📍 Low: the lowest price reached
+📍 Close: where price ended
+
+Body = Open to Close
+Wicks = the High and Low extremes
+
+This is Ep 1/16 of Candlestick Basics, a free series for beginners in the Indian stock market 🇮🇳
+
+💾 Save this for later
+📤 Send it to a friend who's starting trading
+➕ Follow @thepremium_chaser for Ep 2: Bullish vs Bearish candles
+
+Educational content only, not financial advice. Not SEBI registered.
+
+#stockmarketindia #sharemarket #nifty50 #banknifty #candlestickpatterns #candlestick #tradingforbeginners #stockmarketforbeginners #learntrading #priceaction #technicalanalysis #intradaytrading #optionstrading #nse #bse #sharemarketindia #trading #stockmarket #financeindia #investingindia

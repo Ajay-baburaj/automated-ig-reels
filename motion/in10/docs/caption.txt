@@ -1,0 +1,28 @@
+ആദ്യം പഠിക്കേണ്ട indicators ഏതൊക്കെ? + Cheat sheet 📋 | Indicators Masterclass · Part 10
+
+1️⃣ START: EMA, VWAP, RSI
+2️⃣ NEXT: Supertrend, ATR
+3️⃣ LATER: MACD, Bollinger, Stochastic, Ichimoku
+
+📋 Cheat sheet:
+1. Price ആദ്യം, indicator lag ചെയ്യും
+2. EMA = trend-ന്റെ ദിശ
+3. Crossover = filter, entry അല്ല
+4. EMA = moving zone, line അല്ല
+5. VWAP = intraday മാത്രം
+6. RSI 70 / 30 = zone, signal അല്ല
+7. Divergence = warning മാത്രം
+8. Supertrend sideways-ൽ fail
+9. SL buffer = ATR നോക്കി
+10. ഒന്നോ രണ്ടോ indicators മതി
+
+💬 ഏറ്റവും ഉപകാരപ്പെട്ട part ഏതായിരുന്നു, എന്തുകൊണ്ട്? Comment-ൽ പറയൂ.
+
+⏭️ അടുത്ത series: Levels + Indicators. Support, breakout, indicators ഒരുമിച്ച്.
+💾 ഈ cheat sheet save ചെയ്ത് വെക്കൂ ➕ Follow @thepremium_chaser
+
+🔎 Which trading indicators beginners should learn first, plus a cheat sheet for EMA, VWAP, RSI, divergence, Supertrend and ATR, in Malayalam for the Indian stock market.
+
+Illustrative chart only, not a real stock or index. Educational content only, not financial advice or a trading recommendation. Not SEBI registered. Trading involves risk.
+
+#malayalamtrading #indicators #stockmarketmalayalam #technicalanalysis #tradingforbeginners

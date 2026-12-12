@@ -1,0 +1,216 @@
+// ------------------------------------------------------------------ shared helpers (indicators series)
+const BLUE = '#64B5F6', PURPLE = '#BA68C8';
+function chain(ctx, t, segs) {
+  let k = 0; while (k + 1 < segs.length && t >= segs[k + 1][0] - 0.17) k++;
+  if (k > 0 && t < segs[k][0] + 0.17) return whipTo(ctx, t, segs[k][0], (c) => segs[k - 1][1](c, t), (c) => segs[k][1](c, t));
+  segs[k][1](ctx, t);
+}
+function withA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+function swap(ctx, t, ta, A, tb, B) {
+  withAlpha(ctx, 1 - prog(t, tb - 0.3, tb - 0.05), () => stack(ctx, t, ta, A[0], A[1], A[2] || C.acc));
+  if (t >= tb - 0.05) stack(ctx, t, tb, B[0], B[1], B[2] || C.acc);
+}
+function bigPill(ctx, s, x, y, k, col, txt, size = 56, rot = 0) {
+  if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  const f = font(size, 900, DISPLAY), w = textW(ctx, s, f) + 80;
+  rrect(ctx, -w / 2, -size * 0.8, w, size * 1.6, 22); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = C.bg; ctx.lineWidth = 5; ctx.stroke();
+  text(ctx, s, 0, size * 0.36, f, txt, 'center'); ctx.restore();
+}
+function pline(ctx, px, py, vals, to, col, w = 6, a = 1, from = 0) {
+  if (to <= from || a <= 0) return;
+  withAlpha(ctx, a, () => {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(px(from), py(vals[from]));
+    const n = Math.min(vals.length - 1, Math.floor(to));
+    for (let i = from + 1; i <= n; i++) ctx.lineTo(px(i), py(vals[i]));
+    const f = to - n; if (f > 0 && n + 1 < vals.length) ctx.lineTo(lerp(px(n), px(n + 1), f), py(lerp(vals[n], vals[n + 1], f)));
+    ctx.stroke(); ctx.restore();
+  });
+}
+const pop = (t, t0) => clamp(SPR(t, t0, SPRING.bouncy));
+function okPill(ctx, s, x, y, k, col, good = true) {   // pill with a check / cross badge on its left
+  pillAt(ctx, s, x + 24, y, col, k, 40, col === C.card || !good ? C.fg : C.bg, 'center');
+  badge(ctx, x + 24 - textW(ctx, s, font(40, 800, DISPLAY)) / 2 - 54, y - 2, 28, k, good ? C.green : C.red,
+    (c) => (good ? checkMark(c, 0, 0, 26, 1, C.bg) : crossMark(c, 0, 0, 22, 1, C.fg)));
+}
+// ------------------------------------------------------------------ indicator maths (on hand-built illustrative candles)
+function gen(n, f, seed) { return series(Array.from({ length: n }, (_, i) => f(i)), f(0) - 0.3, {}, seed); }
+function ema(d, n) { const k = 2 / (n + 1); const out = []; d.forEach((c, i) => out.push(i ? c[3] * k + out[i - 1] * (1 - k) : c[3])); return out; }
+function rsi(d, n = 14) {
+  let ag = 0, al = 0; const out = [50];
+  for (let i = 1; i < d.length; i++) {
+    const ch = d[i][3] - d[i - 1][3], g = Math.max(ch, 0), l = Math.max(-ch, 0);
+    if (i <= n) { ag += g / n; al += l / n; } else { ag = (ag * (n - 1) + g) / n; al = (al * (n - 1) + l) / n; }
+    out.push(al === 0 ? 100 : 100 - 100 / (1 + ag / al));
+  }
+  return out;
+}
+function trs(d) { return d.map((c, i) => Math.max(c[1] - c[2], i ? Math.abs(c[1] - d[i - 1][3]) : 0, i ? Math.abs(c[2] - d[i - 1][3]) : 0)); }
+function atr(d, n = 14) { const tr = trs(d); let a = tr[0]; return tr.map((v, i) => (a = i ? (a * (n - 1) + v) / n : v)); }
+function supertrend(d, n = 10, m = 3) {
+  const A = atr(d, n); let fu = 0, fl = 0, up = true; const val = [], dir = [];
+  d.forEach((c, i) => {
+    const mid = (c[1] + c[2]) / 2, bu = mid + m * A[i], bl = mid - m * A[i];
+    if (i === 0) { fu = bu; fl = bl; } else {
+      fu = (bu < fu || d[i - 1][3] > fu) ? bu : fu; fl = (bl > fl || d[i - 1][3] < fl) ? bl : fl;
+      if (up && c[3] < fl) up = false; else if (!up && c[3] > fu) up = true;
+    }
+    val.push(up ? fl : fu); dir.push(up);
+  });
+  return { val, dir };
+}
+function vwap(d, vol, day = d.length) {   // resets every `day` candles
+  let pv = 0, v = 0; return d.map((c, i) => { if (i % day === 0) { pv = 0; v = 0; } const tp = (c[1] + c[2] + c[3]) / 3; pv += tp * vol[i]; v += vol[i]; return pv / v; });
+}
+function withCH(y0, y1, fn) { const a = CH.y0, b = CH.y1; CH.y0 = y0; CH.y1 = y1; try { return fn(); } finally { CH.y0 = a; CH.y1 = b; } }
+// a value series in its own panel (e.g. RSI): returns py for that panel
+function panel(ctx, px, vals, from, to, y0, y1, lo, hi, col, w = 5, a = 1) {
+  const py = (v) => y1 - (v - lo) / (hi - lo) * (y1 - y0);
+  pline(ctx, px, py, vals, to, col, w, a, from);
+  return py;
+}
+function zoneAlong(ctx, px, py, vals, from, to, half, col, a) {   // a band that follows a moving line
+  if (a <= 0 || to <= from) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.beginPath();
+  const n = Math.min(vals.length - 1, Math.floor(to));
+  for (let i = from; i <= n; i++) ctx.lineTo(px(i), py(vals[i] + half));
+  for (let i = n; i >= from; i--) ctx.lineTo(px(i), py(vals[i] - half));
+  ctx.closePath(); ctx.fillStyle = withA(col, 0.22); ctx.fill(); ctx.restore();
+}
+// ------------------------------------------------------------------ Levels + Indicators helpers
+const PY0 = 640, PY1 = 985, RY0 = 1030, RY1 = 1250;
+function pwl(K, i) { for (let k = 1; k < K.length; k++) if (i <= K[k][0]) return lerp(K[k - 1][1], K[k][1], (i - K[k - 1][0]) / (K[k][0] - K[k - 1][0])); return K[K.length - 1][1]; }
+function twoPanel(ctx, data, vis, lo, hi, win, lower) {
+  fill(ctx, C.bg); drawGrid(ctx);
+  const r = withCH(PY0, PY1, () => chart(ctx, data, vis, { lo, hi, win, lead: 1 }));
+  r.py = (p) => PY1 - (p - lo) / (hi - lo) * (PY1 - PY0);
+  rrect(ctx, 40, RY0 - 14, W - 80, RY1 - RY0 + 28, 18); ctx.fillStyle = withA(C.card, 0.9); ctx.fill();
+  const n = Math.min(Math.ceil(vis), data.length);
+  if (lower.kind === 'rsi') {
+    const ry = (v) => RY1 - (v - 10) / 90 * (RY1 - RY0); r.ry = ry;
+    withAlpha(ctx, 0.6, () => { ctx.strokeStyle = C.muted; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.moveTo(50, ry(50)); ctx.lineTo(W - 50, ry(50)); ctx.stroke(); ctx.setLineDash([]); });
+    text(ctx, '50', W - 60, ry(50) - 10, font(24, 800, UI), C.muted, 'right');
+    pline(ctx, r.px, ry, lower.vals, Math.min(vis, data.length) - 1, PURPLE, 6, 1, 14);
+    text(ctx, 'RSI 14', 60, RY0 + 26, font(28, 800, UI), PURPLE, 'left');
+  } else {
+    const mx = Math.max(...lower.vals), vy = (v) => RY1 - 6 - v / mx * (RY1 - RY0 - 60); r.vy = vy;
+    for (let i = 0; i < n; i++) {
+      const g = E.outCubic(clamp(vis - i)), c = (lower.hl && lower.hl(i)) || withA(C.muted, 0.55), y = vy(lower.vals[i] * g);
+      ctx.fillStyle = c; ctx.fillRect(r.px(i) - r.step * 0.3, y, r.step * 0.6, RY1 - 6 - y);
+    }
+    if (lower.avg) withAlpha(ctx, 0.9, () => { ctx.strokeStyle = C.fg; ctx.lineWidth = 3; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(50, vy(lower.avg)); ctx.lineTo(W - 50, vy(lower.avg)); ctx.stroke(); ctx.setLineDash([]);
+      text(ctx, 'Average', W - 60, vy(lower.avg) - 10, font(24, 800, UI), C.fg, 'right'); });
+    text(ctx, 'Volume', 60, RY0 + 26, font(28, 800, UI), C.acc, 'left');
+  }
+  return r;
+}
+function seg(ctx, pts, col, p, w = 6) {
+  if (p <= 0) return; const n = pts.length - 1, e = p * n;
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for (let k = 1; k <= n; k++) { if (k <= e) ctx.lineTo(...pts[k]); else { const f = e - (k - 1); if (f > 0) ctx.lineTo(lerp(pts[k - 1][0], pts[k][0], f), lerp(pts[k - 1][1], pts[k][1], f)); break; } }
+  ctx.stroke(); ctx.restore();
+  pts.forEach(([x, y], k) => { if (k <= e + 0.01) dot(ctx, x, y, 9, col); });
+}
+function heads(ctx, t, list) {   // successive two-line headlines: [[t0, l1, l2, col], ...]
+  let k = 0; for (let j = 0; j < list.length; j++) if (t >= list[j][0] - 0.05) k = j;
+  const [t0, a, b, c] = list[k]; stack(ctx, t, t0, a, b, c || C.acc);
+}
+function slLine(ctx, r, y, col, label, k, right = true) {
+  if (k <= 0) return; hline(ctx, r.py(y), col, 5, 1, k, [18, 12]);
+  pillAt(ctx, label, right ? W - 70 : 70, r.py(y) + 40, col, k, 30, col === C.green ? C.bg : C.fg, right ? 'right' : 'left');
+}
+function lineTeaser(ctx, x0, y0, w, h, t, t0, n = 6) {
+  const p = prog(t, t0, t0 + 1);
+  for (let j = 0; j < n; j++) { if (j / n > p) break; const y = y0 + 20 + j * (h - 30) / n; dot(ctx, x0 + 20, y, 8, C.acc); ctx.fillStyle = withA(C.fg, 0.35); ctx.fillRect(x0 + 40, y - 7, w * (0.45 + 0.35 * M.hash01(j, 4)), 14); }
+}
+// ------------------------------------------------------------------ Levels + Indicators Part 3: VWAP + level, intraday
+const T = {
+  q: WT(8), mind: WT(9),
+  s2: WT(12) - 0.2, zone: WT(14), rec: WT(18),
+  s3: WT(21) - 0.2, pb: WT(23), hold: WT(25),
+  s4: WT(27) - 0.2, trig: WT(28), stop: WT(29),
+  s5: WT(33) - 0.2, close: WT(37), exit: WT(39), fail: WT(41),
+  s6: WT(43) - 0.2, first: WT(44), pbh: WT(47),
+  end: WT(50) - 0.2,
+};
+function day(ctx, data, vw, vis, aZ = 1) {
+  fill(ctx, C.bg); drawGrid(ctx);
+  const r = chart(ctx, data, vis, { lo: LO, hi: HI, win: WIN, lead: 1 });
+  if (aZ > 0) { band(ctx, r.py, Z.top, Z.bot, C.green, aZ); withAlpha(ctx, aZ, () => pillAt(ctx, 'Support zone', W - 70, r.py(Z.bot) + 44, C.green, 1, 30, C.bg, 'right')); }
+  pline(ctx, r.px, r.py, vw, Math.min(vis, data.length) - 1, PURPLE, 7);
+  pillAt(ctx, 'VWAP', 70, 690, C.card, 1, 32, PURPLE, 'left');
+  pillAt(ctx, 'Intraday', W - 70, 690, C.card, 1, 28, C.muted, 'right');
+  return r;
+}
+// ---------------------------------------------------------------- hook: morning fall, now back above VWAP. Long?
+function sceneHook(ctx, t) {
+  const r = day(ctx, PRICE, VW, CR + 1, 0);
+  chipL(ctx, '?', r.px(CR), r.py(PRICE[CR][1]) - 80, C.acc, pop(t, T.q), 44);
+  stack(ctx, t, -1, 'Price VWAP-ന് മുകളിൽ.', 'Long എടുക്കണോ?');
+  pillAt(ctx, 'മനസ്സിൽ ഉത്തരം വെക്കൂ', W / 2, 1310, C.card, pop(t, T.mind), 38, C.fg, 'center');
+}
+// ---------------------------------------------------------------- the setup: VWAP reclaimed near a support zone
+function sceneSetup(ctx, t) {
+  const r = day(ctx, PRICE, VW, CR + 1, E.outCubic(prog(t, T.zone - 0.3, T.zone + 0.4)));
+  ringAt(ctx, r.px(CR), r.py(PRICE[CR][3]), t, T.rec, PURPLE);
+  pillAt(ctx, 'VWAP reclaim', W / 2, 1300, PURPLE, pop(t, T.rec), 36, C.fg, 'center');
+  stack(ctx, t, T.s2 + 0.1, 'Setup:', 'Zone-ൽ നിന്ന് VWAP reclaim');
+}
+// ---------------------------------------------------------------- then the first pullback must hold VWAP
+function scenePB(ctx, t) {
+  const vis = CR + 1 + (PB - CR) * E.inOutSine(prog(t, T.s3 + 0.2, T.pb + 0.6));
+  const r = day(ctx, PRICE, VW, vis);
+  if (vis > PB + 0.6) ringAt(ctx, r.px(PB), r.py(PRICE[PB][2]), t, T.hold, C.green);
+  okPill(ctx, 'VWAP hold', W / 2, 1300, pop(t, T.hold), C.green);
+  stack(ctx, t, T.s3 + 0.1, 'പിന്നെ:', 'ആദ്യ pullback VWAP-ൽ hold');
+}
+// ---------------------------------------------------------------- that is the trigger; stop below VWAP and the zone
+function sceneTrig(ctx, t) {
+  const r = day(ctx, PRICE, VW, PB + 1);
+  bigPill(ctx, 'TRIGGER', r.px(PB), r.py(PRICE[PB][1]) - 80, pop(t, T.trig), C.acc, C.bg, 40, -0.03);
+  slLine(ctx, r, Z.bot - 0.15, C.red, 'Stop', E.outCubic(prog(t, T.stop - 0.2, T.stop + 0.5)), false);
+  stack(ctx, t, T.s4 + 0.1, 'അതാണ് trigger.', 'Stop: VWAP, zone-ന് താഴെ');
+}
+// ---------------------------------------------------------------- the failure: close back below VWAP = exit
+function sceneFail(ctx, t) {
+  const vis = PB + 1 + (FX + 1 - PB) * E.inOutSine(prog(t, T.s5 + 0.3, T.close + 0.2));
+  const r = day(ctx, FD, FVW, vis);
+  if (vis > FX + 0.6) ringAt(ctx, r.px(FX), r.py(FD[FX][3]), t, T.close, C.red);
+  bigPill(ctx, 'EXIT', W - 220, 770, pop(t, T.exit), C.red, C.fg, 54, -0.05);
+  pillAt(ctx, 'Setup fail', W / 2, 1300, C.card, pop(t, T.fail), 36, C.red, 'center');
+  stack(ctx, t, T.s5 + 0.1, 'VWAP-ന് താഴെ close?', 'Exit', C.red);
+}
+// ---------------------------------------------------------------- answer: not the first cross; after the pullback held
+function sceneAns(ctx, t) {
+  const vis = PB + 1 + (N - PB - 1) * E.inOutSine(prog(t, T.first, T.pbh + 0.8));
+  const r = day(ctx, PRICE, VW, vis);
+  okPill(ctx, 'ആദ്യ cross', W / 2 - 230, 1300, pop(t, T.first), C.card, false);
+  okPill(ctx, 'Pullback hold', W / 2 + 200, 1300, pop(t, T.pbh), C.green);
+  const k = pop(t, T.pbh);
+  if (k > 0) { dot(ctx, r.px(PB), r.py(PRICE[PB][3]), 11 * k, C.acc); pillAt(ctx, 'ENTRY', r.px(PB), r.py(PRICE[PB][1]) - 60, C.acc, k, 32, C.bg, 'center'); }
+  stack(ctx, t, T.s6 + 0.1, 'ഉത്തരം:', 'Pullback hold-ന് ശേഷം', C.green);
+}
+// teaser: a breakout that falls back
+const TZ = gen(30, (i) => (i < 24 ? 100 + 0.8 * Math.sin(i * 0.7) + 0.05 * i : 102.2 - 0.6 * (i - 24)), 15);
+function teaser(ctx, x0, y0, w, h, t) {
+  const m = miniCandles(ctx, TZ, x0, y0, w, h, 97.5, 103.5, 30 * E.inOutCubic(prog(t, WT(58), WT(58) + 1)));
+  hline(ctx, m.py(101.3), C.red, 3, 0.8, 1, [10, 8]);
+}
+const END = { series: 'LEVELS + INDICATORS', part: 3, cut: T.end, tQ: WT(50), tC: WT(56), tTeaser: WT(58), tStamp: WT(59), tSave: DUR - 2.3, tFollow: DUR - 1.9,
+  q: ['VWAP-ന്റെ കൂടെ നിങ്ങൾ', 'എന്ത് നോക്കും?'], teaserTitle: 'Fakeout filter', teaser };
+function scene(ctx, t) {
+  chain(ctx, t, [[0, sceneHook], [T.s2, sceneSetup], [T.s3, scenePB], [T.s4, sceneTrig], [T.s5, sceneFail], [T.s6, sceneAns], [T.end, (c, tt) => endCard(c, tt, END)]]);
+}
+runFilm(scene, (h) => {
+  h(0.02, 'hook whoosh', 'whoosh', { len: 0.4 });
+  h(T.q, '?', 'pop', { pitch: 'E5' }); h(T.mind, 'think', 'blip', { pitch: 'C6' });
+  h(T.s2, 'setup', 'whoosh', { len: 0.4 }); h(T.zone, 'zone', 'tick'); h(T.rec, 'reclaim', 'bell', { pitch: 'E6' });
+  h(T.s3, 'pullback', 'whoosh', { len: 0.4 }); h(T.hold, 'hold', 'bell', { pitch: 'G6' });
+  h(T.s4, 'trigger', 'whoosh', { len: 0.4 }); h(T.trig, 'TRIGGER', 'impact'); h(T.stop, 'stop', 'thud');
+  h(T.s5, 'fail', 'whoosh', { len: 0.4 }); h(T.close, 'close below', 'thud'); h(T.exit, 'EXIT', 'impact');
+  h(T.s6, 'answer', 'riser'); h(T.first, 'not first', 'thud'); h(T.pbh, 'ENTRY', 'bell', { pitch: 'E6' });
+  h(T.end, 'end card', 'whoosh', { len: 0.35 });
+  h(WT(56), 'comment', 'boing'); h(WT(58), 'teaser', 'riser'); h(WT(59), 'PART 4', 'bell', { pitch: 'A5' });
+  h(DUR - 2.3, 'save', 'pop', { pitch: 'E5' });
+});

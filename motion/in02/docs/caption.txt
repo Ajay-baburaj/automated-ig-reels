@@ -1,0 +1,20 @@
+ഈ chart-ൽ trend up ആണോ, down ആണോ, sideways ആണോ? 📈 | Indicators Masterclass · Part 2
+
+മനസ്സിൽ ഉത്തരം വെക്കൂ, വീഡിയോയുടെ അവസാനം ഉത്തരം ഉണ്ട് 👀
+
+📏 EMA = Exponential Moving Average. Average price, പക്ഷേ പുതിയ candles-ന് കൂടുതൽ weight.
+🟢 Price rising EMA-ക്ക് മുകളിൽ = uptrend
+🔴 Price falling EMA-ക്ക് താഴെ = downtrend
+↔️ EMA flat, price അങ്ങോട്ടും ഇങ്ങോട്ടും cross ചെയ്യുന്നു = sideways. അപ്പോൾ EMA signals വിശ്വസിക്കരുത്.
+⚙️ സാധാരണ ഉപയോഗിക്കുന്നത്: 20 EMA. ഇത് ഒരു common setting മാത്രം, "best setting" അല്ല.
+
+💬 നിങ്ങൾ ഏത് EMA ഉപയോഗിക്കുന്നു, എന്തുകൊണ്ട്? Comment-ൽ പറയൂ.
+
+⏭️ Part 3: 20 EMA + 50 EMA crossover. Buy signal ആണോ?
+💾 Save ചെയ്യൂ ➕ Follow @thepremium_chaser, series miss ആകാതിരിക്കാൻ
+
+🔎 EMA (exponential moving average) explained in Malayalam: how to read uptrend, downtrend and sideways markets with the 20 EMA, for beginners in the Indian stock market.
+
+Illustrative chart only, not a real stock or index. Educational content only, not financial advice or a trading recommendation. Not SEBI registered. Trading involves risk.
+
+#malayalamtrading #ema #stockmarketmalayalam #technicalanalysis #tradingforbeginners

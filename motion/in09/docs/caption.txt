@@ -1,0 +1,20 @@
+Support-ന് താഴെ SL. പക്ഷേ എത്ര buffer? 🛑 | Indicators Masterclass · Part 9
+
+മനസ്സിൽ ഉത്തരം വെക്കൂ, വീഡിയോയുടെ അവസാനം ഉത്തരം ഉണ്ട് 👀
+
+📊 Breakout-ന് volume support ഉണ്ടെങ്കിൽ നല്ലത്, പക്ഷേ അത് proof അല്ല.
+📏 ATR = Average True Range. ഒരു candle സാധാരണ എത്ര ദൂരം നീങ്ങും എന്ന് ATR പറയും.
+⚠️ SL zone-ന് വളരെ അടുത്ത് ആണെങ്കിൽ, സാധാരണ noise തന്നെ അത് hit ചെയ്യും.
+🧮 ഒരു ഉദാഹരണം: zone-ന് താഴെ ഒരു ATR buffer. ATR കൂടുമ്പോൾ buffer-ഉം കൂടും.
+⚖️ Buffer കൂടിയാൽ position size കുറയ്ക്കൂ, risk ഒരേ പോലെ നിൽക്കാൻ.
+
+💬 നിങ്ങൾ SL buffer എങ്ങനെ തീരുമാനിക്കുന്നു? Comment-ൽ പറയൂ.
+
+⏭️ Part 10: മുഴുവൻ series ഒരു cheat sheet-ൽ.
+💾 Save ചെയ്യൂ ➕ Follow @thepremium_chaser, series miss ആകാതിരിക്കാൻ
+
+🔎 How to use ATR to set a stop-loss buffer below support, and what volume tells you about a breakout, explained in Malayalam for beginners in the Indian stock market.
+
+Illustrative chart only, not a real stock or index. Educational content only, not financial advice or a trading recommendation. Not SEBI registered. Trading involves risk.
+
+#malayalamtrading #atr #stoploss #stockmarketmalayalam #tradingforbeginners

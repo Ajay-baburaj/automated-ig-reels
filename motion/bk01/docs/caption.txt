@@ -1,0 +1,16 @@
+SL hit ആയി… പിന്നെ price പറന്നു 😤 നിങ്ങൾക്കും ഇത് സംഭവിച്ചിട്ടുണ്ടോ?
+
+❌ കാരണം: SL level-ന്റെ line-ൽ തന്നെ. എല്ലാവരുടെയും SL അവിടെയാണ്, ഒരു ചെറിയ wick മതി.
+✅ പകരം: level-നെ ഒരു zone ആയി കാണൂ. SL zone-ന് താഴെ, ഒരു buffer കൂടി വെക്കൂ.
+⚠️ Buffer വെച്ചാലും SL hit ആകാം. Risk എപ്പോഴും ഉണ്ട്.
+
+💬 ഇതിൽ നിന്ന് നിങ്ങൾ എന്ത് പഠിച്ചു? നിങ്ങൾ SL എവിടെ വെക്കുന്നു, എന്തുകൊണ്ട്? Comment-ൽ പറയൂ.
+
+💾 Save ചെയ്യൂ, അടുത്ത trade-ന് മുമ്പ് നോക്കാൻ
+➕ Follow @thepremium_chaser, Malayalam-ൽ trading പഠിക്കാൻ
+
+🔎 Why your stop-loss gets hit before price reverses, and where to place it instead. Explained in Malayalam for beginners in the Indian stock market.
+
+Illustrative chart only, not a real stock or index. Educational content only, not financial advice or a trading recommendation. Not SEBI registered. Trading involves risk.
+
+#malayalamtrading #stoploss #stockmarketmalayalam #technicalanalysis #tradingforbeginners

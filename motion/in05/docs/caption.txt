@@ -1,0 +1,19 @@
+Intraday-ൽ control ആരുടെ കൈയിൽ? Buyers അതോ sellers? ⚖️ | Indicators Masterclass · Part 5
+
+മനസ്സിൽ ഉത്തരം വെക്കൂ, വീഡിയോയുടെ അവസാനം ഉത്തരം ഉണ്ട് 👀
+
+📊 VWAP = Volume Weighted Average Price. ഇന്നത്തെ average price, volume കൂടിയ candles-ന് കൂടുതൽ weight.
+🌅 എല്ലാ ദിവസവും രാവിലെ reset ആകും. Intraday-ക്ക് മാത്രം.
+🟢 Price VWAP-ന് മുകളിൽ = ഇതുവരെ buyers-ന് മുൻതൂക്കം. 🔴 താഴെ = sellers-ന്.
+ℹ️ Index-ന് സ്വന്തമായി volume ഇല്ല. അതുകൊണ്ട് traders futures-ന്റെ VWAP നോക്കാറുണ്ട്.
+
+💬 നിങ്ങൾ intraday-ൽ VWAP ഉപയോഗിക്കാറുണ്ടോ, എങ്ങനെ? Comment-ൽ പറയൂ.
+
+⏭️ Part 6: RSI 75 ആയി. Sell ചെയ്യണോ?
+💾 Save ചെയ്യൂ ➕ Follow @thepremium_chaser, series miss ആകാതിരിക്കാൻ
+
+🔎 VWAP (volume weighted average price) explained in Malayalam for intraday traders and beginners in the Indian stock market.
+
+Illustrative chart only, not a real stock or index. Educational content only, not financial advice or a trading recommendation. Not SEBI registered. Trading involves risk.
+
+#malayalamtrading #vwap #intradaytrading #stockmarketmalayalam #tradingforbeginners

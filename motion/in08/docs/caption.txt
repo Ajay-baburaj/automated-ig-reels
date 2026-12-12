@@ -1,0 +1,20 @@
+Supertrend green ആയി. Trade എടുക്കണോ? 🟢 | Indicators Masterclass · Part 8
+
+മനസ്സിൽ ഉത്തരം വെക്കൂ, വീഡിയോയുടെ അവസാനം ഉത്തരം ഉണ്ട് 👀
+
+📏 Supertrend = ATR (സാധാരണ price movement) വെച്ചുള്ള ഒരു line. Price-ന് താഴെ green, മുകളിൽ red.
+✅ Clean trend-ൽ നന്നായി work ചെയ്യും. Line ഒരു trailing stop പോലെ.
+↔️ Sideways market-ൽ green, red, green, red. ഓരോ flip-ഉം ഒരു ചെറിയ loss ആകാം.
+🔍 ആദ്യം market trend-ൽ ആണോ എന്ന് നോക്കൂ. Supertrend ഒരു guarantee അല്ല.
+⚙️ Common setting: 10, 3. ഇത് ഒരു default മാത്രം.
+
+💬 Supertrend-ന്റെ ഏത് setting നിങ്ങൾ ഉപയോഗിക്കുന്നു, എന്തുകൊണ്ട്? Comment-ൽ പറയൂ.
+
+⏭️ Part 9: ATR. SL buffer എത്ര വേണം?
+💾 Save ചെയ്യൂ ➕ Follow @thepremium_chaser, series miss ആകാതിരിക്കാൻ
+
+🔎 Supertrend indicator explained in Malayalam: how it works in trends and why it whipsaws in sideways markets, for beginners in the Indian stock market.
+
+Illustrative chart only, not a real stock or index. Educational content only, not financial advice or a trading recommendation. Not SEBI registered. Trading involves risk.
+
+#malayalamtrading #supertrend #stockmarketmalayalam #technicalanalysis #tradingforbeginners

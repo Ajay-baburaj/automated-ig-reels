@@ -1,0 +1,20 @@
+Morning fall, ഇപ്പോൾ price VWAP-ന് മുകളിൽ. Long എടുക്കണോ? ⚖️ | Levels + Indicators · Part 3
+
+മനസ്സിൽ ഉത്തരം വെക്കൂ, വീഡിയോയുടെ അവസാനം ഉത്തരം ഉണ്ട് 👀
+
+📍 Setup: ഒരു support zone-ന്റെ അടുത്ത് price VWAP തിരിച്ചു പിടിക്കുന്നു.
+✅ ആദ്യത്തെ pullback VWAP-ൽ hold ചെയ്യണം. അതാണ് trigger.
+🛑 Stop: VWAP-നും zone-നും താഴെ.
+🚪 Price വീണ്ടും VWAP-ന് താഴെ close ചെയ്താൽ exit. Setup fail ആയി.
+ℹ️ VWAP intraday-ക്ക് മാത്രം. Index-ൽ futures-ന്റെ VWAP ആണ് traders നോക്കാറുള്ളത്.
+
+💬 Intraday-ൽ നിങ്ങൾ VWAP-ന്റെ കൂടെ എന്ത് നോക്കും? Comment-ൽ പറയൂ.
+
+⏭️ Part 4: Fakeout filter.
+💾 Save ചെയ്യൂ ➕ Follow @thepremium_chaser, series miss ആകാതിരിക്കാൻ
+
+🔎 Intraday VWAP reclaim setup at a support level, with the first pullback as the trigger and a clear exit rule, explained in Malayalam for beginners in the Indian stock market.
+
+Illustrative chart only, not a real stock or index. Educational content only, not financial advice or a trading recommendation. Not SEBI registered. Trading involves risk.
+
+#malayalamtrading #vwap #intradaytrading #stockmarketmalayalam #tradingforbeginners
